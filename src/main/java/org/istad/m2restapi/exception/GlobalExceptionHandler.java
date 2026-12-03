@@ -6,20 +6,19 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
 
-import java.util.HashMap;
-import java.util.Map;
-
 @RestControllerAdvice
 @Slf4j
 public class GlobalExceptionHandler {
     @ExceptionHandler (ResponseStatusException.class)
     public ResponseEntity<?> handleResponseStatusException(ResponseStatusException e){
-        Map<String , Object> body = new HashMap<>();
-        body.put("Message : " , e.getReason());
-        body.put("Status : " , e.getStatusCode());
-        body.put("Timestamp : " , System.currentTimeMillis());
+
+        ErrorResponse<?> response = ErrorResponse.builder()
+                .message("Business logic error , please check.")
+                .status(e.getStatusCode().value())
+                .details(e.getReason())
+                .build();
 
         return ResponseEntity.status(e.getStatusCode())
-                .body(body);
+                .body(response);
     }
 }

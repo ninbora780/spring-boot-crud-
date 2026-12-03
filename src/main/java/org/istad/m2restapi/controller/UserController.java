@@ -1,10 +1,9 @@
 package org.istad.m2restapi.controller;
 
 import lombok.RequiredArgsConstructor;
+import org.istad.m2restapi.dto.UserRequest;
 import org.istad.m2restapi.dto.UserRespond;
-import org.istad.m2restapi.repository.UserRepository;
 import org.istad.m2restapi.service.UserService;
-import org.springframework.boot.context.properties.bind.DefaultValue;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.*;
@@ -13,12 +12,9 @@ import java.util.List;
 import java.util.UUID;
 
 @RestController
-@Service
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/users")
 public class UserController {
-
-   private final UserRepository userRepository;
    private final UserService userService;
 
    @GetMapping("/paging")
@@ -38,11 +34,11 @@ public class UserController {
         return userService.getById(id);
     }
 
-//    @PostMapping
-//    public User createUser(@RequestBody User user) {
-//        return userService.createUser(user);
-//    }
-//
+    @PostMapping
+    public UserRespond createUser(@RequestBody UserRequest request) {
+        return userService.createUser(request);
+    }
+
 //    @PutMapping("/{id}")
 //    public User updateUser(
 //            @PathVariable UUID id,

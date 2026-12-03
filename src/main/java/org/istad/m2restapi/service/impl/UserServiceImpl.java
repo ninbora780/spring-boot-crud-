@@ -1,6 +1,7 @@
 package org.istad.m2restapi.service.impl;
 
 import lombok.RequiredArgsConstructor;
+import org.istad.m2restapi.dto.UserRequest;
 import org.istad.m2restapi.dto.UserRespond;
 import org.istad.m2restapi.mapper.UserMapper;
 import org.istad.m2restapi.model.User;
@@ -44,8 +45,12 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public UserRespond createUser(User user) {
-        return null;
+    public UserRespond createUser(UserRequest request) {
+
+        User user = userMapper.mapperUserRequestToUser(request);
+        user.setIsActive(true);
+        User saved = userRepository.save(user);
+        return userMapper.mapperUserToUserResponse(user);
     }
 
     @Override

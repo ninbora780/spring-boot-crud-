@@ -1,5 +1,6 @@
 package org.istad.m2restapi.service;
 
+import org.istad.m2restapi.dto.UserRequest;
 import org.istad.m2restapi.dto.UserRespond;
 import org.istad.m2restapi.model.User;
 import org.springframework.data.domain.Page;
@@ -14,7 +15,7 @@ public interface UserService {
 
     List<UserRespond> getAll();
     UserRespond getById(UUID id);
-    UserRespond createUser(User user);
+    UserRespond createUser(UserRequest request);
     void deleteUser(UUID id);
     UserRespond updateUser(UUID id , User user);
     UserRespond patchUser(UUID id , User user);
