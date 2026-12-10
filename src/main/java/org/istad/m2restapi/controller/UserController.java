@@ -1,11 +1,13 @@
 package org.istad.m2restapi.controller;
 
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.istad.m2restapi.dto.UserRequest;
 import org.istad.m2restapi.dto.UserRespond;
+import org.istad.m2restapi.dto.UserUpdateRequest;
 import org.istad.m2restapi.service.UserService;
 import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Service;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -35,17 +37,17 @@ public class UserController {
     }
 
     @PostMapping
-    public UserRespond createUser(@RequestBody UserRequest request) {
+    public UserRespond createUser( @Valid  @RequestBody UserRequest request) {
         return userService.createUser(request);
     }
 
-//    @PutMapping("/{id}")
-//    public User updateUser(
-//            @PathVariable UUID id,
-//            @RequestBody User user) {
-//        return userService.updateUser(id, user);
-//    }
-//
+    @PutMapping("/{id}")
+    public UserRespond updateUser(
+            @PathVariable UUID id,
+            @RequestBody UserUpdateRequest userUpdateRequest) {
+        return userService.updateUser(id, userUpdateRequest);
+    }
+
 //    @PatchMapping("/{id}")
 //    public User patchUser(
 //            @PathVariable UUID id,
@@ -53,10 +55,11 @@ public class UserController {
 //        return userService.patchUser(id, user);
 //    }
 //
-//    @DeleteMapping("/{id}")
-//    public String deleteUser(@PathVariable UUID id) {
-//        userService.deleteUser(id);
-//        return "User deleted successfully!";
-//    }
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @DeleteMapping("/{id}")
+    public String deleteUser(@PathVariable UUID id) {
+        userService.deleteUser(id);
+        return "User deleted successfully!";
+    }
 
 }

@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.server.ResponseStatusException;
+import java.time.LocalDateTime;
 
 @RestControllerAdvice
 @Slf4j
@@ -16,6 +17,7 @@ public class GlobalExceptionHandler {
                 .message("Business logic error , please check.")
                 .status(e.getStatusCode().value())
                 .details(e.getReason())
+                .timeStamp(LocalDateTime.now())
                 .build();
 
         return ResponseEntity.status(e.getStatusCode())

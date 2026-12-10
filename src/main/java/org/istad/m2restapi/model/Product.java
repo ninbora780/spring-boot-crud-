@@ -1,6 +1,7 @@
 package org.istad.m2restapi.model;
 
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,6 +32,8 @@ public class Product {
 
         @Column(nullable = false)
         private Boolean isAvailable;
+
+        @JsonIgnore
         @ManyToOne
         private Category category;
         @ManyToOne
